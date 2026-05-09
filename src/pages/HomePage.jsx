@@ -3,9 +3,13 @@ import Header from "../components/Header";
 import Main from "../components/Main";
 import { useSelector } from "react-redux";
 import { Link } from "react-router";
+import { useState } from "react";
+import checker from "../utils/checker";
 
 export default function HomePage() {
+    checker()
     const isAuthenticated = useSelector(state => state.auth.isAuthenticated)
+    const [recordUpdated, setRecordUpdated] = useState(false)
 
     return(
         <section className="min-h-screen bg-[#F7F6F2] flex flex-col overflow-hidden">
@@ -13,8 +17,8 @@ export default function HomePage() {
                 isAuthenticated ? (
                     <>
                         <Header />
-                        <JournalInput />
-                        <Main />
+                        <JournalInput setRecordUpdated={setRecordUpdated}/>
+                        <Main recordUpdated={recordUpdated} setRecordUpdated={setRecordUpdated}/>
                     </>
                 ) : unauthPage
             }
