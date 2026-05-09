@@ -18,7 +18,7 @@ class AuthService{
             password, 
             name
            )
-           if(user) this.loginAccount(email, password)
+           if(user) await this.loginAccount(email, password)
            return user 
         }
         catch(error){
