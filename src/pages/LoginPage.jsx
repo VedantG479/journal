@@ -1,6 +1,44 @@
+import { Link, useNavigate } from 'react-router'
 import signing from '../assets/signing.png'
+import { useId, useState } from 'react'
+import { useDispatch } from 'react-redux'
+import auth from '../appwrite/auth'
+import { login } from '../store/authSlice'
 
 export default function LoginPage() {
+    const [email, setEmail] = useState('')
+    const [password, setPassword] = useState('')
+
+    const emailId = useId()
+    const passwordId = useId()
+
+    const dispatch = useDispatch()
+    const navigate = useNavigate()
+
+    const loginHandler = () => {
+        if(!email.trim() || !password.trim())   return
+
+        auth.loginAccount(email, password)
+            .then(() => {
+                auth.getCurrentUser()
+                    .then((userData) => {
+                        if(userData)    dispatch(login({
+                            $id: userData.$id, 
+                            name: userData.name, 
+                            email: userData.email
+                        }))
+                        navigate('/home')
+                    })
+            })
+            .catch((error) => {
+                console.log('error logging in account: ', error)
+            })
+            .finally(() => {
+                setEmail('')
+                setPassword('')
+            })
+    }
+
     return (
         <section className="min-h-screen bg-[#F7F6F2] flex overflow-hidden">
             <div className="w-full lg:w-1/2 flex items-center justify-center px-8 lg:px-20 py-12">
@@ -29,22 +67,29 @@ export default function LoginPage() {
                         </p>
                     </div>
 
-                    <form className="space-y-3">
+                    <form className="space-y-3" onSubmit={(e) => {
+                        e.preventDefault()
+                        loginHandler()
+                    }}>
                         <div className="bg-white/70 backdrop-blur-xl border border-[#E7E1DB] rounded-[25px] px-6 py-3 shadow-sm">
-                            <label className="text-sm text-[#847D78] block mb-2">
+                            <label className="text-sm text-[#847D78] block mb-2" htmlFor={emailId}>
                                 Email Address
                             </label>
 
                             <input
                                 type="email"
                                 placeholder="you@example.com"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                id={emailId}
+                                autoComplete='on'
                                 className="w-full bg-transparent outline-none text-[#2F2926] text-sm placeholder:text-[#B5AEA9]"
                             />
                         </div>
 
                         <div className="bg-white/70 backdrop-blur-xl border border-[#E7E1DB] rounded-[25px] px-6 py-3 shadow-sm">
                             <div className="flex items-center justify-between mb-2">
-                                <label className="text-sm text-[#847D78]">
+                                <label className="text-sm text-[#847D78]" htmlFor={passwordId}>
                                     Password
                                 </label>
 
@@ -58,18 +103,23 @@ export default function LoginPage() {
                             <input
                                 type="password"
                                 placeholder="••••••••"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                id={passwordId}
+                                autoComplete='on'
                                 className="w-full bg-transparent outline-none text-[#2F2926] text-sm placeholder:text-[#B5AEA9]"
                             />
                         </div>
 
-                        <button className="w-full mt-8 py-5 rounded-full bg-[#B8D8BE] text-[#2E3B2F] text-lg font-semibold shadow-md hover:scale-[1.01] transition-all duration-300">
+                        <button className="w-full mt-8 py-5 rounded-full bg-[#B8D8BE] text-[#2E3B2F] text-lg font-semibold shadow-md hover:scale-[1.01] transition-all duration-300"
+                            type="submit">
                             Start Writing →
                         </button>
                         <p className="text-center text-[#7D7671] mt-6">
                             Don’t have an account?
-                            <span className="text-[#6F9275] font-medium cursor-pointer ml-2">
+                            <Link className="text-[#6F9275] font-medium cursor-pointer ml-2" to='/register'>
                                 Create one
-                            </span>
+                            </Link>
                         </p>
                     </form>
                 </div>

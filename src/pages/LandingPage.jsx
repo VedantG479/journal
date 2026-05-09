@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import landing from '../assets/landing.png'
 
 export default function LandingPage() {
@@ -13,13 +14,15 @@ export default function LandingPage() {
                 </div>
 
                 <div className="flex items-center gap-4">
-                    <button className="text-[#5E5752] text-sm font-medium hover:text-black transition mr-6">
+                    <Link className="text-[#5E5752] text-sm font-medium hover:text-black transition mr-6"
+                        to='/login'>
                         Login
-                    </button>
+                    </Link>
 
-                    <button className="px-6 py-3 rounded-full bg-[#B8D8BE] text-[#2E3B2F] text-sm font-semibold shadow-sm hover:scale-[1.03] transition-all duration-300">
+                    <Link className="px-6 py-3 rounded-full bg-[#B8D8BE] text-[#2E3B2F] text-sm font-semibold shadow-sm hover:scale-[1.03] transition-all duration-300"
+                        to='/register'>
                         Get Started
-                    </button>
+                    </Link>
                 </div>
             </header>
 
@@ -42,9 +45,10 @@ export default function LandingPage() {
                     </p>
 
                     <div className="mt-10 flex items-center gap-5">
-                        <button className="px-8 py-4 rounded-full bg-[#B8D8BE] text-[#2E3B2F] text-base font-semibold shadow-md hover:scale-[1.03] transition-all duration-300">
+                        <Link className="px-8 py-4 rounded-full bg-[#B8D8BE] text-[#2E3B2F] text-base font-semibold shadow-md hover:scale-[1.03] transition-all duration-300"
+                            to='/login'>
                             Start Writing →
-                        </button>
+                        </Link>
                     </div>
 
                     <div className="mt-16 flex items-center gap-10">
