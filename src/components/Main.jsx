@@ -34,37 +34,37 @@ export default function Main({ recordUpdated, setRecordUpdated }) {
 
         let maxIndex = 0, maxValue = 0
         for (let i = 0; i < 31 && i < result.total; i++) {
-            if (result.rows[i].mood == 'Happy'){
+            if (result.rows[i].mood == 'Happy') {
                 tempMoodProgress.happy++
-                if(tempMoodProgress.happy > maxValue){
+                if (tempMoodProgress.happy > maxValue) {
                     maxIndex = 0
                     maxValue = tempMoodProgress.happy
                 }
             }
-            else if (result.rows[i].mood == 'Calm'){
+            else if (result.rows[i].mood == 'Calm') {
                 tempMoodProgress.calm++
-                if(tempMoodProgress.calm > maxValue){
+                if (tempMoodProgress.calm > maxValue) {
                     maxIndex = 1
                     maxValue = tempMoodProgress.calm
                 }
             }
-            else if (result.rows[i].mood == 'Sad'){
+            else if (result.rows[i].mood == 'Sad') {
                 tempMoodProgress.sad++
-                if(tempMoodProgress.sad > maxValue){
+                if (tempMoodProgress.sad > maxValue) {
                     maxIndex = 2
                     maxValue = tempMoodProgress.sad
                 }
             }
-            else if (result.rows[i].mood == 'Angry'){
+            else if (result.rows[i].mood == 'Angry') {
                 tempMoodProgress.angry++
-                if(tempMoodProgress.angry > maxValue){
+                if (tempMoodProgress.angry > maxValue) {
                     maxIndex = 3
                     maxValue = tempMoodProgress.angry
                 }
             }
         }
         let total = Math.min(30, result.total)
-    
+
         tempMoodProgress.happy = tempMoodProgress.happy * 100 / total
         tempMoodProgress.sad = tempMoodProgress.sad * 100 / total
         tempMoodProgress.calm = tempMoodProgress.calm * 100 / total
@@ -89,6 +89,7 @@ export default function Main({ recordUpdated, setRecordUpdated }) {
                 setValues(result)
             })
         setRecordUpdated(false)
+        console.log(records)
     }, [recordUpdated])
 
     return (
@@ -112,13 +113,20 @@ export default function Main({ recordUpdated, setRecordUpdated }) {
                         <div className="absolute top-0 left-[110px] w-px h-full bg-[#DFF2E2]"></div>
                         {/* Entries */}
                         <div className="relative z-10">
-                            {page * -7 < records.length && <Entry record={records[page * -7]} />}
-                            {page * -7 + 1 < records.length && <Entry record={records[page * -7 + 1]} />}
-                            {page * -7 + 2 < records.length && <Entry record={records[page * -7 + 2]} />}
-                            {page * -7 + 3 < records.length && <Entry record={records[page * -7 + 3]} />}
-                            {page * -7 + 4 < records.length && <Entry record={records[page * -7 + 4]} />}
-                            {page * -7 + 5 < records.length && <Entry record={records[page * -7 + 5]} />}
-                            {page * -7 + 6 < records.length && <Entry record={records[page * -7 + 6]} />}
+                            {
+                                records
+                                    .slice(
+                                        Math.max(records.length + page * 7 - 7, 0),
+                                        records.length + page * 7
+                                    )
+                                    .reverse()
+                                    .map((record) => (
+                                        <Entry
+                                            key={record.$id}
+                                            record={record}
+                                        />
+                                    ))
+                            }
                         </div>
                     </div>
 
@@ -140,21 +148,12 @@ export default function Main({ recordUpdated, setRecordUpdated }) {
 
                 {/* RIGHT SECTION */}
                 <aside className="space-y-6">
+
                     {/* Mood Distribution */}
-                    <div className="bg-[#DFF2E2] rounded-[42px] overflow-hidden shadow-sm border border-[#D7E8D8]">
-                        {/* Top */}
-                        <div className="px-8 pt-8 pb-6">
-                            <p className="text-[#4E5E50] text-xs uppercase mb-1">
-                                This month’s mood
-                            </p>
+                    <div className="relative rounded-[42px] overflow-hidden shadow-sm border border-[#D7E8D8] h-[560px]">
 
-                            <h2 className="text-3xl font-semibold tracking-tight text-[#2F2926]">
-                                {moodStatement}
-                            </h2>
-                        </div>
-
-                        {/* Distribution */}
-                        <div className="relative h-[450px]">
+                        {/* Distribution Background Layers */}
+                        <div className="absolute inset-0">
 
                             <div
                                 style={{ height: `${moodProgress.happy}%` }}
@@ -175,7 +174,26 @@ export default function Main({ recordUpdated, setRecordUpdated }) {
                                 style={{ height: `${moodProgress.angry}%` }}
                                 className="bg-[#F5D7D1]"
                             ></div>
+                        </div>
 
+                        {/* Content */}
+                        <div className="relative z-10 h-full flex flex-col">
+
+                            {/* Top */}
+                            <div className="px-8 pt-8 pb-6">
+                                <p className="text-[#4E5E50] text-xs uppercase mb-1">
+                                    This month’s mood
+                                </p>
+
+                                <h2 className="text-3xl font-semibold tracking-tight text-[#2F2926]">
+                                    {moodStatement}
+                                </h2>
+                            </div>
+
+                            {/* Spacer */}
+                            <div className="flex-1"></div>
+
+                            {/* Character */}
                             <img
                                 src={insights}
                                 alt="Character"
