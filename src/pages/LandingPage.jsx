@@ -1,7 +1,14 @@
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import landing from '../assets/landing.png'
+import { useDispatch } from 'react-redux'
+import { useEffect } from 'react'
+import auth from '../appwrite/auth'
+import { login, logout } from '../store/authSlice'
+import checker from '../utils/checker'
 
 export default function LandingPage() {
+    checker()
+
     return (
         <section className="min-h-screen bg-[#F7F6F2] flex flex-col overflow-hidden">
             <header className="w-full px-10 py-6 flex items-center justify-between">

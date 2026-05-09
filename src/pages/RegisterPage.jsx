@@ -4,6 +4,7 @@ import { useDispatch } from 'react-redux'
 import { Link, useNavigate } from 'react-router'
 import auth from '../appwrite/auth'
 import { login } from '../store/authSlice'
+import checker from '../utils/checker'
 
 export default function RegisterPage() {
     const [name, setName] = useState('')
@@ -42,6 +43,8 @@ export default function RegisterPage() {
                 setFreq(1)
             })
     }
+
+    checker()
 
     return (
         <section className="min-h-screen bg-[#F7F6F2] flex overflow-hidden">

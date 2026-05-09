@@ -4,6 +4,7 @@ import { useId, useState } from 'react'
 import { useDispatch } from 'react-redux'
 import auth from '../appwrite/auth'
 import { login } from '../store/authSlice'
+import checker from '../utils/checker'
 
 export default function LoginPage() {
     const [email, setEmail] = useState('')
@@ -38,6 +39,8 @@ export default function LoginPage() {
                 setPassword('')
             })
     }
+
+    checker()
 
     return (
         <section className="min-h-screen bg-[#F7F6F2] flex overflow-hidden">
